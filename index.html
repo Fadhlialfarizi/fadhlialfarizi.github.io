@@ -460,6 +460,26 @@
       contain: layout style;
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.24s ease;
     }
+    /* Crisp Non-Scrollable Scaled Desktop Dashboard Previews */
+    .preview-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      contain: layout paint style;
+    }
+    .preview-stage iframe.preview-frame {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1280px;
+      height: 800px;
+      border: 0;
+      transform-origin: top left;
+      pointer-events: none;
+      user-select: none;
+      overflow: hidden;
+    }
     @media (hover: none), (pointer: coarse) {
       #cursor-dot, #cursor-ring { display: none !important; }
     }
@@ -1623,8 +1643,8 @@
               </dl>
             </div>
 
-            <!-- Interactive Live Embedded Dashboard Preview -->
-            <div class="-mx-2 sm:mx-0 rounded-xl sm:rounded-2xl overflow-hidden border border-pine/20 dark:border-verdigris/25 bg-[#0B1222] shadow-md">
+            <!-- Non-Scrollable Scaled Live Dashboard Preview -->
+            <div class="-mx-2 sm:mx-0 rounded-xl sm:rounded-2xl overflow-hidden border border-pine/20 dark:border-verdigris/25 bg-[#07070D] shadow-md">
               <div class="flex items-center justify-between gap-2 px-3 sm:px-4 py-2 sm:py-2.5 bg-pine-950 text-mist/85 border-b border-verdigris/20 text-[11px] font-mono-tabular">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
@@ -1643,8 +1663,8 @@
                   </a>
                 </div>
               </div>
-              <div class="relative w-full h-[430px] sm:h-[620px] bg-[#030B12]" style="contain: layout paint style;">
-                <div id="fx-dashboard-loader" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs font-mono-tabular text-sky-200/75 bg-[#030B12]" aria-hidden="true">
+              <div class="preview-stage bg-[#07070D]" data-virtual-width="1280" data-virtual-height="800">
+                <div id="fx-dashboard-loader" class="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 text-xs font-mono-tabular text-sky-200/75 bg-[#07070D]" aria-hidden="true">
                   <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
                   <span>Loading World Currency Monitor...</span>
                 </div>
@@ -1652,13 +1672,25 @@
                   id="fx-dashboard-iframe"
                   data-src="https://fadhlialfarizi.github.io/world-currency-monitor/"
                   title="World Currency Monitor — 30-Day Forecast &amp; Stability Observatory (150 Currencies)"
-                  class="relative z-10 w-full h-full border-0"
+                  class="preview-frame relative z-10"
+                  scrolling="no"
+                  tabindex="-1"
+                  aria-hidden="true"
                   loading="lazy"
                 ></iframe>
-              </div>
-              <div class="sm:hidden px-3 py-1.5 bg-pine-950/95 border-t border-verdigris/15 flex items-center justify-between text-[10px] font-mono-tabular text-mist/70">
-                <span>Interactive preview · drag globe</span>
-                <a href="https://fadhlialfarizi.github.io/world-currency-monitor/" target="_blank" rel="noopener noreferrer" class="text-verdigris font-semibold whitespace-nowrap">Open full view ↗</a>
+                <a
+                  href="https://fadhlialfarizi.github.io/world-currency-monitor/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="open dashboard"
+                  aria-label="Open World Currency Monitor full dashboard"
+                  class="group absolute inset-0 z-20 flex items-end justify-end p-2.5 sm:p-4 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-100 sm:opacity-0 sm:hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200"
+                >
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pine-950/90 border border-verdigris/40 text-[11px] font-mono-tabular font-semibold text-alabaster shadow-md">
+                    <span>Open interactive dashboard</span>
+                    <span aria-hidden="true">↗</span>
+                  </span>
+                </a>
               </div>
             </div>
           </article>
@@ -1719,8 +1751,8 @@
               </dl>
             </div>
 
-            <!-- Interactive Live Embedded Dashboard Preview -->
-            <div class="-mx-2 sm:mx-0 rounded-xl sm:rounded-2xl overflow-hidden border border-pine/20 dark:border-verdigris/25 bg-[#090D12] shadow-md">
+            <!-- Non-Scrollable Scaled Live Dashboard Preview -->
+            <div class="-mx-2 sm:mx-0 rounded-xl sm:rounded-2xl overflow-hidden border border-pine/20 dark:border-verdigris/25 bg-[#060A12] shadow-md">
               <div class="flex items-center justify-between gap-2 px-3 sm:px-4 py-2 sm:py-2.5 bg-pine-950 text-mist/85 border-b border-verdigris/20 text-[11px] font-mono-tabular">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
@@ -1739,8 +1771,8 @@
                   </a>
                 </div>
               </div>
-              <div class="relative w-full h-[500px] sm:h-[640px] bg-[#090D12]" style="contain: layout paint style;">
-                <div id="jakarta-dashboard-loader" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs font-mono-tabular text-sky-200/75 bg-[#090D12]" aria-hidden="true">
+              <div class="preview-stage bg-[#060A12]" data-virtual-width="1280" data-virtual-height="800">
+                <div id="jakarta-dashboard-loader" class="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 text-xs font-mono-tabular text-sky-200/75 bg-[#060A12]" aria-hidden="true">
                   <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
                   <span>Memuat Jakarta Asset ROI...</span>
                 </div>
@@ -1748,23 +1780,143 @@
                   id="jakarta-dashboard-iframe"
                   data-src="https://fadhlialfarizi.github.io/jakarta-property-roi/"
                   title="Jakarta Asset ROI — Observatorium &amp; Kalkulator Properti Residensial DKI Jakarta"
-                  class="relative z-10 w-full h-full border-0"
+                  class="preview-frame relative z-10"
+                  scrolling="no"
+                  tabindex="-1"
+                  aria-hidden="true"
                   loading="lazy"
                 ></iframe>
-              </div>
-              <div class="sm:hidden px-3 py-1.5 bg-pine-950/95 border-t border-verdigris/15 flex items-center justify-between text-[10px] font-mono-tabular text-mist/70">
-                <span>Interactive preview · peta 267 kelurahan &amp; ROI</span>
-                <a href="https://fadhlialfarizi.github.io/jakarta-property-roi/" target="_blank" rel="noopener noreferrer" class="text-verdigris font-semibold whitespace-nowrap">Open full view ↗</a>
+                <a
+                  href="https://fadhlialfarizi.github.io/jakarta-property-roi/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="open dashboard"
+                  aria-label="Open Jakarta Asset ROI full dashboard"
+                  class="group absolute inset-0 z-20 flex items-end justify-end p-2.5 sm:p-4 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-100 sm:opacity-0 sm:hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200"
+                >
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pine-950/90 border border-verdigris/40 text-[11px] font-mono-tabular font-semibold text-alabaster shadow-md">
+                    <span>Open interactive dashboard</span>
+                    <span aria-hidden="true">↗</span>
+                  </span>
+                </a>
               </div>
             </div>
           </article>
 
-          <!-- 03: LIVE INTERACTIVE DASHBOARD — RUPIAH PERFORMANCE AGAINST 155 GLOBAL CURRENCIES -->
+          <!-- 03: LIVE INTERACTIVE ASEAN MARKET TIMING OBSERVATORY -->
           <article class="surface-card rounded-2xl border border-pine/20 dark:border-verdigris/25 bg-white/95 dark:bg-pine-900 p-3.5 sm:p-8 shadow-sm space-y-4 sm:space-y-6">
             <div class="space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex flex-wrap items-center gap-2.5 text-xs">
                   <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">03</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-verdigris/20 dark:bg-verdigris/15 text-pine-950 dark:text-verdigris font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Live · Auto-Updated Weekly
+                  </span>
+                  <span class="text-pine-900/70 dark:text-mist/70">Seasonality, Moving Holidays &amp; Business Timing · 11 ASEAN Countries × 16 Sectors</span>
+                </div>
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
+                  <button type="button" data-method-note="proj-asean-timing" data-cursor="method notes" class="method-note-btn inline-flex items-center justify-center text-center px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
+                    Method notes
+                  </button>
+                  <a href="https://github.com/Fadhlialfarizi/asean-market-timing-observatory" target="_blank" rel="noopener noreferrer" data-cursor="open repo" class="inline-flex items-center justify-center text-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
+                    <span>GitHub</span>
+                    <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                  </a>
+                  <a href="https://fadhlialfarizi.github.io/asean-market-timing-observatory/" target="_blank" rel="noopener noreferrer" data-cursor="open app" class="col-span-2 sm:col-span-1 inline-flex items-center justify-center text-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition shadow-sm">
+                    <span>Open full dashboard</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                  </a>
+                </div>
+              </div>
+
+              <div class="space-y-2 max-w-3xl">
+                <h3 class="font-display text-xl sm:text-2xl font-extrabold text-pine-950 dark:text-alabaster leading-snug">
+                  ASEAN Market Timing Observatory — Cross-Country Demand &amp; Action Windows
+                </h3>
+                <p class="text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed">
+                  Built to help Indonesian SMEs and exporters time inventory and campaigns across <strong>11 ASEAN countries</strong> (6 Tier-1 + 5 Tier-2) and <strong>16 sectors</strong> (<strong>176 series</strong>), combining language-agnostic weekly Google Trends Category IDs (<code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">168/176</code> series persisted) with World Bank WDI (<strong>451</strong> obs), UN Comtrade bilateral trade (<strong>12/12</strong> mapped goods sectors), official SingStat/OpenDOSM retail validation, and a deterministic 2020–2030 moving-holiday calendar (Ramadan/Eid, CNY/Tết, Songkran, Ber Months, Double-Date). Applies STL decomposition, holiday regressors, EWMA surge flags, and quality gates (<strong>127</strong> full-analytics, <strong>40</strong> seasonal-only, <strong>9</strong> sparse). <strong>Key findings:</strong> <strong>80.31%</strong> of full-analytics series beat the seasonal-naive baseline with calibrated Conformal intervals (<strong>80.84%</strong> at 80% / <strong>95.97%</strong> at 95%), while cross-country clustering identifies <strong>3 stable ASEAN seasonal blocs</strong> (<em>silhouette</em> = <strong>0.3889</strong>, bootstrap ARI = <strong>0.7497</strong>): Ramadan/Eid (<code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">ID, MY, BN</code>), Songkran/Mainland (<code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">TH, KH, LA, MM</code>), and Year-End/Lunar (<code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">SG, VN, PH, TL</code>).
+                </p>
+              </div>
+
+              <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-3.5 sm:pt-4 border-t border-pine/10 dark:border-verdigris/15 text-[11px] sm:text-xs">
+                <div>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Coverage &amp; Gates</dt>
+                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">11 ASEAN × 16 sectors (127 full)</dd>
+                </div>
+                <div>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Forecast &amp; Intervals</dt>
+                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">80.3% &gt; naive · 96.0% Conf (95%)</dd>
+                </div>
+                <div>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Seasonal Blocs</dt>
+                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">3 stable clusters (ARI 0.75)</dd>
+                </div>
+                <div>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Trade &amp; Macro Layers</dt>
+                  <dd class="font-semibold text-ochre-600 dark:text-ochre-300 mt-0.5">WDI 451 obs · Comtrade 12/12</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Non-Scrollable Scaled Live Dashboard Preview -->
+            <div class="-mx-2 sm:mx-0 rounded-xl sm:rounded-2xl overflow-hidden border border-pine/20 dark:border-verdigris/25 bg-[#161B26] shadow-md">
+              <div class="flex items-center justify-between gap-2 px-3 sm:px-4 py-2 sm:py-2.5 bg-pine-950 text-mist/85 border-b border-verdigris/20 text-[11px] font-mono-tabular">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                  </span>
+                  <span class="truncate text-mist/70 ml-1"><span class="hidden sm:inline">fadhlialfarizi.github.io</span>/asean-market-timing-observatory</span>
+                </div>
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                  <button id="reload-asean-dashboard-btn" type="button" aria-label="Reload dashboard preview" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-md border border-verdigris/25 hover:border-ochre-300 text-[10px] text-alabaster transition">
+                    <i data-lucide="refresh-cw" class="w-3 h-3"></i><span class="hidden sm:inline">Reload</span>
+                  </button>
+                  <a href="https://fadhlialfarizi.github.io/asean-market-timing-observatory/" target="_blank" rel="noopener noreferrer" data-cursor="full screen" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-verdigris text-pine-950 font-bold text-[10px] whitespace-nowrap hover:bg-alabaster transition">
+                    <span>Full screen ↗</span>
+                  </a>
+                </div>
+              </div>
+              <div class="preview-stage bg-[#F6F4EF]" data-virtual-width="1280" data-virtual-height="800">
+                <div id="asean-dashboard-loader" class="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 text-xs font-mono-tabular text-pine-950/75 bg-[#F6F4EF]" aria-hidden="true">
+                  <span class="w-2 h-2 rounded-full bg-ochre animate-pulse"></span>
+                  <span>Loading ASEAN Market Timing...</span>
+                </div>
+                <iframe
+                  id="asean-dashboard-iframe"
+                  data-src="https://fadhlialfarizi.github.io/asean-market-timing-observatory/"
+                  title="ASEAN Market Timing Observatory — 11 Countries × 16 Sectors"
+                  class="preview-frame relative z-10"
+                  scrolling="no"
+                  tabindex="-1"
+                  aria-hidden="true"
+                  loading="lazy"
+                ></iframe>
+                <a
+                  href="https://fadhlialfarizi.github.io/asean-market-timing-observatory/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="open dashboard"
+                  aria-label="Open ASEAN Market Timing Observatory full dashboard"
+                  class="group absolute inset-0 z-20 flex items-end justify-end p-2.5 sm:p-4 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-100 sm:opacity-0 sm:hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200"
+                >
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pine-950/90 border border-verdigris/40 text-[11px] font-mono-tabular font-semibold text-alabaster shadow-md">
+                    <span>Open interactive dashboard</span>
+                    <span aria-hidden="true">↗</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04: LIVE INTERACTIVE DASHBOARD — RUPIAH PERFORMANCE AGAINST 155 GLOBAL CURRENCIES -->
+          <article class="surface-card rounded-2xl border border-pine/20 dark:border-verdigris/25 bg-white/95 dark:bg-pine-900 p-3.5 sm:p-8 shadow-sm space-y-4 sm:space-y-6">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                  <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">04</span>
                   <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-verdigris/20 dark:bg-verdigris/15 text-pine-950 dark:text-verdigris font-semibold">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                     Interactive Dashboard · Live
@@ -1822,8 +1974,8 @@
               </dl>
             </div>
 
-            <!-- Interactive Live Embedded Dashboard Preview -->
-            <div class="-mx-2 sm:mx-0 rounded-xl sm:rounded-2xl overflow-hidden border border-pine/20 dark:border-verdigris/25 bg-[#04101A] shadow-md">
+            <!-- Non-Scrollable Scaled Live Dashboard Preview -->
+            <div class="-mx-2 sm:mx-0 rounded-xl sm:rounded-2xl overflow-hidden border border-pine/20 dark:border-verdigris/25 bg-[#07080A] shadow-md">
               <div class="flex items-center justify-between gap-2 px-3 sm:px-4 py-2 sm:py-2.5 bg-pine-950 text-mist/85 border-b border-verdigris/20 text-[11px] font-mono-tabular">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
@@ -1842,8 +1994,8 @@
                   </a>
                 </div>
               </div>
-              <div class="relative w-full h-[500px] sm:h-[680px] bg-[#030B12]" style="contain: layout paint style;">
-                <div id="rupiah-dashboard-loader" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs font-mono-tabular text-sky-200/75 bg-[#030B12]" aria-hidden="true">
+              <div class="preview-stage bg-[#07080A]" data-virtual-width="1280" data-virtual-height="800">
+                <div id="rupiah-dashboard-loader" class="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 text-xs font-mono-tabular text-sky-200/75 bg-[#07080A]" aria-hidden="true">
                   <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
                   <span>Loading Rupiah SDR Observatory...</span>
                 </div>
@@ -1851,13 +2003,25 @@
                   id="rupiah-dashboard-iframe"
                   data-src="https://fadhlialfarizi.github.io/rupiah-sdr-observatory/"
                   title="Rupiah SDR Observatory — 155 Global Currencies X̄ Control Chart Dashboard (SNSA V 2026)"
-                  class="relative z-10 w-full h-full border-0"
+                  class="preview-frame relative z-10"
+                  scrolling="no"
+                  tabindex="-1"
+                  aria-hidden="true"
                   loading="lazy"
                 ></iframe>
-              </div>
-              <div class="sm:hidden px-3 py-1.5 bg-pine-950/95 border-t border-verdigris/15 flex items-center justify-between text-[10px] font-mono-tabular text-mist/70">
-                <span>Interactive preview · drag globe</span>
-                <a href="https://fadhlialfarizi.github.io/rupiah-sdr-observatory/" target="_blank" rel="noopener noreferrer" class="text-verdigris font-semibold whitespace-nowrap">Open full view ↗</a>
+                <a
+                  href="https://fadhlialfarizi.github.io/rupiah-sdr-observatory/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="open dashboard"
+                  aria-label="Open Rupiah SDR Observatory full dashboard"
+                  class="group absolute inset-0 z-20 flex items-end justify-end p-2.5 sm:p-4 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-100 sm:opacity-0 sm:hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200"
+                >
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pine-950/90 border border-verdigris/40 text-[11px] font-mono-tabular font-semibold text-alabaster shadow-md">
+                    <span>Open interactive dashboard</span>
+                    <span aria-hidden="true">↗</span>
+                  </span>
+                </a>
               </div>
             </div>
           </article>
@@ -2688,6 +2852,18 @@
         link: 'https://fadhlialfarizi.github.io/jakarta-property-roi/',
         linkLabel: 'Open full dashboard'
       },
+      'proj-asean-timing': {
+        label: 'Top Project · Open-Data Time-Series Observatory',
+        title: 'ASEAN Market Timing Observatory — 11 Countries × 16 Sectors',
+        items: [
+          ['4 open data layers', 'Combines weekly Google Trends Category IDs (168/176 series persisted, language-agnostic), World Bank WDI (451 observations across population, GDP/capita, household consumption, internet), UN Comtrade v1 bilateral trade (12/12 mapped goods sectors; 4 pure service sectors flagged not_applicable), SingStat/OpenDOSM retail volume checks, and a deterministic 2020–2030 moving-holiday calendar (Ramadan/Eid, CNY/Tết, Songkran, Ber Months, Double-Date).'],
+          ['Quality gates & forecast calibration', 'Enforces strict gating: 127 full_analytics, 40 seasonal_only, and 9 macro_only_sparse series. Across full-analytics series, 80.31% beat the seasonal-naive baseline with calibrated Conformal prediction intervals (80.84% coverage at 80% nominal; 95.97% coverage at 95% nominal).'],
+          ['Cross-country seasonal blocs', 'Clustering identifies 3 stable ASEAN seasonal blocs (silhouette = 0.3889, bootstrap ARI = 0.7497): Ramadan/Eid (ID, MY, BN), Songkran/Mainland (TH, KH, LA, MM), and Year-End/Lunar (SG, VN, PH, TL).'],
+          ['Honest caveats & limits', 'Google Trends measures relative search interest (0–100), not revenue or GMV. BI IPR (ID) blocked automated fetch, BOT (TH) requires a token, GSO (VN) has no open API, and PSA GRPI (PH) tracks price rather than volume. Umm al-Qura Hijri dates can differ by ±1 day from local moonsighting. Not financial advice.']
+        ],
+        link: 'https://fadhlialfarizi.github.io/asean-market-timing-observatory/',
+        linkLabel: 'Open full dashboard'
+      },
       'proj-rupiah': {
         label: 'Top Project · SNSA V (2026) Observatory',
         title: 'Rupiah Exchange-Rate X̄ Control Chart & 155-FX SDR Observatory',
@@ -3244,6 +3420,12 @@
         loaderId: 'jakarta-dashboard-loader',
         reloadId: 'reload-jakarta-dashboard-btn'
       },
+      asean: {
+        label: 'ASEAN Market Timing',
+        iframeId: 'asean-dashboard-iframe',
+        loaderId: 'asean-dashboard-loader',
+        reloadId: 'reload-asean-dashboard-btn'
+      },
       rupiah: {
         label: 'Rupiah SDR Observatory',
         iframeId: 'rupiah-dashboard-iframe',
@@ -3254,7 +3436,32 @@
 
     let dashboardEmbedObserver = null;
     let dashboardVisibilityObserver = null;
-    const dashboardEmbedVisibleMap = { fx: true, jakarta: true, rupiah: true };
+    const dashboardEmbedVisibleMap = { fx: true, jakarta: true, asean: true, rupiah: true };
+
+    function initScaledPreviewFrames() {
+      const stages = Array.from(document.querySelectorAll('.preview-stage'));
+      function syncPreviewScales() {
+        stages.forEach((stage) => {
+          const w = stage.clientWidth;
+          if (w < 60) return;
+          const vw = Number(stage.dataset.virtualWidth) || 1280;
+          const vh = Number(stage.dataset.virtualHeight) || 800;
+          const scale = w / vw;
+          stage.style.height = Math.round(vh * scale) + 'px';
+          const iframe = stage.querySelector('iframe.preview-frame');
+          if (iframe) {
+            iframe.style.transform = 'scale(' + scale.toFixed(5) + ')';
+          }
+        });
+      }
+      window.__syncPreviewScales = syncPreviewScales;
+      if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(syncPreviewScales);
+        stages.forEach((s) => ro.observe(s));
+      }
+      window.addEventListener('resize', syncPreviewScales, { passive: true });
+      syncPreviewScales();
+    }
 
     function postEmbedVisibility(iframe, visible) {
       if (!iframe || !iframe.contentWindow) return;
@@ -3326,8 +3533,9 @@
           }
         });
       } else {
-        setTimeout(() => loadDashboardEmbed('jakarta'), 400);
-        setTimeout(() => loadDashboardEmbed('rupiah'), 750);
+        setTimeout(() => loadDashboardEmbed('jakarta'), 350);
+        setTimeout(() => loadDashboardEmbed('asean'), 650);
+        setTimeout(() => loadDashboardEmbed('rupiah'), 950);
       }
     }
 
@@ -3359,8 +3567,8 @@
         barTitle: 'TOP PROJECTS & OTHER WORKS',
         barSub: 'Interactive data projects alongside published books and research papers',
         eyebrow: '✦ TOP PROJECTS.',
-        peekTitle: '3 top projects · 2 others',
-        peekSub: '150-FX Monitor · Jakarta Asset ROI · 155-FX SDR',
+        peekTitle: '4 top projects · 2 others',
+        peekSub: '150-FX · Jakarta ROI · ASEAN Timing · 155-FX SDR',
         monitorHint: 'Station 1 · Top Projects & Other Works',
         navHref: '#workspace',
         anchor: { left: '54%', top: '34%' },
@@ -3726,6 +3934,9 @@
         }
 
         if (key === 'all' || key === 'projects') {
+          if (typeof window.__syncPreviewScales === 'function') {
+            requestAnimationFrame(() => window.__syncPreviewScales());
+          }
           observeDashboardEmbeds();
         } else {
           unloadAllDashboardEmbeds();
@@ -4566,6 +4777,7 @@
           });
         }
       });
+      initScaledPreviewFrames();
       initKenzaCursorAndParallax();
       initLiveDeskClockAndCalendar();
       initLanyardCard();
