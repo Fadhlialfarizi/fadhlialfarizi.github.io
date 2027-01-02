@@ -460,7 +460,7 @@
       contain: layout style;
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.24s ease;
     }
-    /* Crisp Non-Scrollable Scaled Desktop Dashboard Previews */
+    /* Crisp Interactive Non-Scrollable Scaled Desktop Dashboard Previews */
     .preview-stage {
       position: relative;
       width: 100%;
@@ -476,8 +476,6 @@
       height: 800px;
       border: 0;
       transform-origin: top left;
-      pointer-events: none;
-      user-select: none;
       overflow: hidden;
     }
     @media (hover: none), (pointer: coarse) {
@@ -1643,7 +1641,7 @@
               </dl>
             </div>
 
-            <!-- Non-Scrollable Scaled Live Dashboard Preview -->
+            <!-- Interactive Non-Scrollable Scaled Live Dashboard Preview -->
             <div class="-mx-2 sm:mx-0 rounded-xl sm:rounded-2xl overflow-hidden border border-pine/20 dark:border-verdigris/25 bg-[#07070D] shadow-md">
               <div class="flex items-center justify-between gap-2 px-3 sm:px-4 py-2 sm:py-2.5 bg-pine-950 text-mist/85 border-b border-verdigris/20 text-[11px] font-mono-tabular">
                 <div class="flex items-center gap-2 min-w-0">
@@ -1664,7 +1662,7 @@
                 </div>
               </div>
               <div class="preview-stage bg-[#07070D]" data-virtual-width="1280" data-virtual-height="800">
-                <div id="fx-dashboard-loader" class="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 text-xs font-mono-tabular text-sky-200/75 bg-[#07070D]" aria-hidden="true">
+                <div id="fx-dashboard-loader" class="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 text-xs font-mono-tabular text-sky-200/75 bg-[#07070D]" aria-hidden="true">
                   <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
                   <span>Loading World Currency Monitor...</span>
                 </div>
@@ -1674,23 +1672,8 @@
                   title="World Currency Monitor — 30-Day Forecast &amp; Stability Observatory (150 Currencies)"
                   class="preview-frame relative z-10"
                   scrolling="no"
-                  tabindex="-1"
-                  aria-hidden="true"
                   loading="lazy"
                 ></iframe>
-                <a
-                  href="https://fadhlialfarizi.github.io/world-currency-monitor/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="open dashboard"
-                  aria-label="Open World Currency Monitor full dashboard"
-                  class="group absolute inset-0 z-20 flex items-end justify-end p-2.5 sm:p-4 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-100 sm:opacity-0 sm:hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200"
-                >
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pine-950/90 border border-verdigris/40 text-[11px] font-mono-tabular font-semibold text-alabaster shadow-md">
-                    <span>Open interactive dashboard</span>
-                    <span aria-hidden="true">↗</span>
-                  </span>
-                </a>
               </div>
             </div>
           </article>
@@ -1751,7 +1734,7 @@
               </dl>
             </div>
 
-            <!-- Non-Scrollable Scaled Live Dashboard Preview -->
+            <!-- Interactive Non-Scrollable Scaled Live Dashboard Preview -->
             <div class="-mx-2 sm:mx-0 rounded-xl sm:rounded-2xl overflow-hidden border border-pine/20 dark:border-verdigris/25 bg-[#060A12] shadow-md">
               <div class="flex items-center justify-between gap-2 px-3 sm:px-4 py-2 sm:py-2.5 bg-pine-950 text-mist/85 border-b border-verdigris/20 text-[11px] font-mono-tabular">
                 <div class="flex items-center gap-2 min-w-0">
@@ -1772,7 +1755,7 @@
                 </div>
               </div>
               <div class="preview-stage bg-[#060A12]" data-virtual-width="1280" data-virtual-height="800">
-                <div id="jakarta-dashboard-loader" class="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 text-xs font-mono-tabular text-sky-200/75 bg-[#060A12]" aria-hidden="true">
+                <div id="jakarta-dashboard-loader" class="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 text-xs font-mono-tabular text-sky-200/75 bg-[#060A12]" aria-hidden="true">
                   <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
                   <span>Memuat Jakarta Asset ROI...</span>
                 </div>
@@ -1782,23 +1765,8 @@
                   title="Jakarta Asset ROI — Observatorium &amp; Kalkulator Properti Residensial DKI Jakarta"
                   class="preview-frame relative z-10"
                   scrolling="no"
-                  tabindex="-1"
-                  aria-hidden="true"
                   loading="lazy"
                 ></iframe>
-                <a
-                  href="https://fadhlialfarizi.github.io/jakarta-property-roi/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="open dashboard"
-                  aria-label="Open Jakarta Asset ROI full dashboard"
-                  class="group absolute inset-0 z-20 flex items-end justify-end p-2.5 sm:p-4 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-100 sm:opacity-0 sm:hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200"
-                >
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pine-950/90 border border-verdigris/40 text-[11px] font-mono-tabular font-semibold text-alabaster shadow-md">
-                    <span>Open interactive dashboard</span>
-                    <span aria-hidden="true">↗</span>
-                  </span>
-                </a>
               </div>
             </div>
           </article>
@@ -1859,7 +1827,7 @@
               </dl>
             </div>
 
-            <!-- Non-Scrollable Scaled Live Dashboard Preview -->
+            <!-- Interactive Non-Scrollable Scaled Live Dashboard Preview -->
             <div class="-mx-2 sm:mx-0 rounded-xl sm:rounded-2xl overflow-hidden border border-pine/20 dark:border-verdigris/25 bg-[#161B26] shadow-md">
               <div class="flex items-center justify-between gap-2 px-3 sm:px-4 py-2 sm:py-2.5 bg-pine-950 text-mist/85 border-b border-verdigris/20 text-[11px] font-mono-tabular">
                 <div class="flex items-center gap-2 min-w-0">
@@ -1880,7 +1848,7 @@
                 </div>
               </div>
               <div class="preview-stage bg-[#F6F4EF]" data-virtual-width="1280" data-virtual-height="800">
-                <div id="asean-dashboard-loader" class="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 text-xs font-mono-tabular text-pine-950/75 bg-[#F6F4EF]" aria-hidden="true">
+                <div id="asean-dashboard-loader" class="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 text-xs font-mono-tabular text-pine-950/75 bg-[#F6F4EF]" aria-hidden="true">
                   <span class="w-2 h-2 rounded-full bg-ochre animate-pulse"></span>
                   <span>Loading ASEAN Market Timing...</span>
                 </div>
@@ -1890,23 +1858,8 @@
                   title="ASEAN Market Timing Observatory — 11 Countries × 16 Sectors"
                   class="preview-frame relative z-10"
                   scrolling="no"
-                  tabindex="-1"
-                  aria-hidden="true"
                   loading="lazy"
                 ></iframe>
-                <a
-                  href="https://fadhlialfarizi.github.io/asean-market-timing-observatory/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="open dashboard"
-                  aria-label="Open ASEAN Market Timing Observatory full dashboard"
-                  class="group absolute inset-0 z-20 flex items-end justify-end p-2.5 sm:p-4 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-100 sm:opacity-0 sm:hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200"
-                >
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pine-950/90 border border-verdigris/40 text-[11px] font-mono-tabular font-semibold text-alabaster shadow-md">
-                    <span>Open interactive dashboard</span>
-                    <span aria-hidden="true">↗</span>
-                  </span>
-                </a>
               </div>
             </div>
           </article>
@@ -1974,7 +1927,7 @@
               </dl>
             </div>
 
-            <!-- Non-Scrollable Scaled Live Dashboard Preview -->
+            <!-- Interactive Non-Scrollable Scaled Live Dashboard Preview -->
             <div class="-mx-2 sm:mx-0 rounded-xl sm:rounded-2xl overflow-hidden border border-pine/20 dark:border-verdigris/25 bg-[#07080A] shadow-md">
               <div class="flex items-center justify-between gap-2 px-3 sm:px-4 py-2 sm:py-2.5 bg-pine-950 text-mist/85 border-b border-verdigris/20 text-[11px] font-mono-tabular">
                 <div class="flex items-center gap-2 min-w-0">
@@ -1995,7 +1948,7 @@
                 </div>
               </div>
               <div class="preview-stage bg-[#07080A]" data-virtual-width="1280" data-virtual-height="800">
-                <div id="rupiah-dashboard-loader" class="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 text-xs font-mono-tabular text-sky-200/75 bg-[#07080A]" aria-hidden="true">
+                <div id="rupiah-dashboard-loader" class="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 text-xs font-mono-tabular text-sky-200/75 bg-[#07080A]" aria-hidden="true">
                   <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
                   <span>Loading Rupiah SDR Observatory...</span>
                 </div>
@@ -2005,23 +1958,8 @@
                   title="Rupiah SDR Observatory — 155 Global Currencies X̄ Control Chart Dashboard (SNSA V 2026)"
                   class="preview-frame relative z-10"
                   scrolling="no"
-                  tabindex="-1"
-                  aria-hidden="true"
                   loading="lazy"
                 ></iframe>
-                <a
-                  href="https://fadhlialfarizi.github.io/rupiah-sdr-observatory/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="open dashboard"
-                  aria-label="Open Rupiah SDR Observatory full dashboard"
-                  class="group absolute inset-0 z-20 flex items-end justify-end p-2.5 sm:p-4 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-100 sm:opacity-0 sm:hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200"
-                >
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pine-950/90 border border-verdigris/40 text-[11px] font-mono-tabular font-semibold text-alabaster shadow-md">
-                    <span>Open interactive dashboard</span>
-                    <span aria-hidden="true">↗</span>
-                  </span>
-                </a>
               </div>
             </div>
           </article>
